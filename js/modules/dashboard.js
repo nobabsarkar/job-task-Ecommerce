@@ -171,17 +171,12 @@ export function renderDashboard() {
         </div>
 
         <div class="flex flex-wrap gap-3">
-          <button
-            id="export-dashboard"
-            class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-          >
-            <i data-lucide="download" class="h-4 w-4"></i>
-            Export Report
-          </button>
+      
 
           <button
+      
             id="dashboard-add-product"
-            class="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+            class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
           >
             <i data-lucide="plus" class="h-4 w-4"></i>
             Add Product
