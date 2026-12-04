@@ -176,9 +176,9 @@ export function renderDashboard() {
           <button
       
             id="dashboard-add-product"
-            class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+            class="inline-flex cursor-pointer cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
           >
-            <i data-lucide="plus" class="h-4 w-4"></i>
+          
             Add Product
           </button>
         </div>

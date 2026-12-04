@@ -77,7 +77,7 @@ function renderProductForm() {
 
             <div>
               <label class="mb-2 block text-sm font-medium">
-                Price (৳)
+                Price ($)
               </label>
               <input
                 type="number"
@@ -184,6 +184,18 @@ export function closeProductForm() {
   document.getElementById("product-modal")?.remove();
 }
 
+// Save Product to LocalStorage
+function saveProduct(product) {
+  // Get existing products
+  const products = JSON.parse(localStorage.getItem("products")) || [];
+
+  // Add new product
+  products.push(product);
+
+  // Save updated products
+  localStorage.setItem("products", JSON.stringify(products));
+}
+
 // Handle Form Submission
 function handleProductSubmit(event) {
   event.preventDefault();
@@ -192,10 +204,12 @@ function handleProductSubmit(event) {
 
   const product = Object.fromEntries(formData.entries());
 
+  product.id = crypto.randomUUID();
+
   product.price = Number(product.price);
   product.stock = Number(product.stock);
 
-  console.log("New Product:", product);
+  saveProduct(product);
 
   closeProductForm();
 }
