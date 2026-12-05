@@ -1,5 +1,6 @@
 import { openProductForm } from "../components/product-form.js";
 import { openEditProductForm } from "../components/edit-product-form.js";
+import { showDeleteConfirmModal } from "../components/delete-confirm-modal.js";
 
 // Filter and sorting states
 let searchTerm = "";
@@ -439,18 +440,30 @@ document.addEventListener("click", (event) => {
   }
 
   // DELETE PRODUCT
+  // if (action === "delete") {
+  //   const confirmed = confirm("Are you sure you want to delete this product?");
+
+  //   if (!confirmed) return;
+
+  //   const updatedProducts = products.filter(
+  //     (product) => product.id !== productId,
+  //   );
+
+  //   localStorage.setItem("products", JSON.stringify(updatedProducts));
+
+  //   document.dispatchEvent(new Event("products-updated"));
+  // }
+  // DELETE PRODUCT
   if (action === "delete") {
-    const confirmed = confirm("Are you sure you want to delete this product?");
+    showDeleteConfirmModal(() => {
+      const updatedProducts = products.filter(
+        (product) => product.id !== productId,
+      );
 
-    if (!confirmed) return;
+      localStorage.setItem("products", JSON.stringify(updatedProducts));
 
-    const updatedProducts = products.filter(
-      (product) => product.id !== productId,
-    );
-
-    localStorage.setItem("products", JSON.stringify(updatedProducts));
-
-    document.dispatchEvent(new Event("products-updated"));
+      document.dispatchEvent(new Event("products-updated"));
+    });
   }
 });
 
