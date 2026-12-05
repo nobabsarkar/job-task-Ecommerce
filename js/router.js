@@ -22,7 +22,13 @@ const navLinks = document.querySelectorAll(".nav-link");
 function renderPage(pageName) {
   const currentPage = pages[pageName] ? pageName : "dashboard";
 
+  // Load page content
   mainContent.innerHTML = pages[currentPage]();
+
+  // Render Lucide icons
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
 
   // Update active navigation
   navLinks.forEach((link) => {

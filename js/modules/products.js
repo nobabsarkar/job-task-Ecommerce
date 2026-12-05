@@ -8,7 +8,7 @@ let categoryFilter = "all";
 let sortBy = "default";
 
 // Get products from localStorage
-function getProducts() {
+export function getProducts() {
   try {
     const products = JSON.parse(localStorage.getItem("products")) || [];
 
@@ -263,7 +263,7 @@ export function renderProducts() {
 
         <button
           id="products-add-product"
-          class="rounded-lg bg-blue-600 px-4 py-2.5 text-white hover:bg-blue-700"
+          class="rounded-lg cursor-pointer bg-blue-600 px-4 py-2.5 text-white hover:bg-blue-700"
         >
           + Add Product
         </button>

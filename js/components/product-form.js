@@ -325,7 +325,7 @@ function renderProductForm() {
             </div>
 
             <div>
-              <label class="mb-2 block text-sm font-medium">Price ($)</label>
+              <label class="mb-2 block text-sm font-medium">Price</label>
               <input type="number" name="price" min="0" step="0.01"
                 placeholder="Enter price"
                 class="form-input w-full rounded-lg border border-slate-200 px-4 py-2.5 dark:bg-slate-800" />
@@ -560,6 +560,9 @@ function handleProductSubmit(event) {
 
   // Save Product
   saveProduct(product);
+
+  // Immediately update Products Page
+  document.dispatchEvent(new Event("products-updated"));
 
   // Close Form and Show Success
   closeProductForm();

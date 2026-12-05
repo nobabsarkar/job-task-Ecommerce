@@ -170,18 +170,7 @@ export function renderDashboard() {
           </p>
         </div>
 
-        <div class="flex flex-wrap gap-3">
-      
 
-          <button
-      
-            id="dashboard-add-product"
-            class="inline-flex cursor-pointer cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
-          >
-          
-            Add Product
-          </button>
-        </div>
       </div>
 
       <!-- Statistics Cards -->

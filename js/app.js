@@ -40,3 +40,13 @@ document.addEventListener("click", (event) => {
     openProductForm();
   }
 });
+
+// Render Lucide icons
+function renderIcons() {
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+}
+
+// Initial icon rendering
+renderIcons();
