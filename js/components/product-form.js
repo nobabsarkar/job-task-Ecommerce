@@ -1,158 +1,108 @@
 import { validateProduct } from "../utils/product-validation.js";
 
 function renderProductForm() {
-  const product = {
-    name: formData.get("name").trim(),
-    sku: formData.get("sku").trim(),
-    category: formData.get("category").trim(),
-    price: formData.get("price"),
-    stock: formData.get("stock"),
-    lowStockThreshold: formData.get("lowStockThreshold"),
-  };
-
-  const products = JSON.parse(localStorage.getItem("products")) || [];
-
-  const validation = validateProduct(product, products);
-
-  if (!validation.isValid) {
-    showToast(Object.values(validation.errors)[0], "error");
-    return;
-  }
-
   return `
-    <div
-      id="product-modal"
-      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-    >
+    <div id="product-modal"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+
       <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl bg-white p-6 shadow-xl dark:bg-slate-900">
 
-        <!-- Modal Header -->
         <div class="mb-6 flex items-center justify-between">
           <div>
             <h2 class="text-xl font-bold text-slate-900 dark:text-white">
               Add New Product
             </h2>
-            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <p class="mt-1 text-sm text-slate-500">
               Enter your product information.
             </p>
           </div>
 
-          <button
-            type="button"
-           
-            id="close-product-modal"
-            class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-          >
+          <button type="button" id="close-product-modal"
+            class="rounded-lg p-2 text-slate-500 hover:bg-slate-100">
             <i data-lucide="x" class="h-5 w-5"></i>
           </button>
         </div>
 
-        <!-- Product Form -->
-        <form id="product-form" class="space-y-4">
+        <form id="product-form" class="space-y-4" novalidate>
 
+          <!-- Product Name -->
           <div>
-            <label class="mb-2 block text-sm font-medium">
-              Product Name
-            </label>
-            <input
-              type="text"
-              name="name"
-              placeholder="Enter product name"
-              required
-              class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800"
-            />
+            <label class="mb-2 block text-sm font-medium">Product Name</label>
+            <input type="text" name="name" placeholder="Enter product name"
+              class="form-input w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 outline-none dark:bg-slate-800" />
+            <p id="name-error" class="mt-1 text-sm text-red-500"></p>
           </div>
 
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
+            <!-- SKU -->
             <div>
-              <label class="mb-2 block text-sm font-medium">
-                SKU
-              </label>
-              <input
-                type="text"
-                name="sku"
-                placeholder="SF-1001"
-                required
-                class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800"
-              />
+              <label class="mb-2 block text-sm font-medium">SKU</label>
+              <input type="text" name="sku" placeholder="SF-1001"
+                class="form-input w-full rounded-lg border border-slate-200 px-4 py-2.5 dark:bg-slate-800" />
+              <p id="sku-error" class="mt-1 text-sm text-red-500"></p>
             </div>
 
+            <!-- Category -->
             <div>
-              <label class="mb-2 block text-sm font-medium">
-                Category
-              </label>
-              <select
-                name="category"
-                required
-                class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 outline-none dark:border-slate-700 dark:bg-slate-800"
-              >
+              <label class="mb-2 block text-sm font-medium">Category</label>
+              <select name="category"
+                class="form-input w-full rounded-lg border border-slate-200 px-4 py-2.5 dark:bg-slate-800">
                 <option value="">Select category</option>
                 <option value="Electronics">Electronics</option>
                 <option value="Accessories">Accessories</option>
                 <option value="Clothing">Clothing</option>
                 <option value="Bags">Bags</option>
               </select>
+              <p id="category-error" class="mt-1 text-sm text-red-500"></p>
             </div>
 
+            <!-- Price -->
             <div>
-              <label class="mb-2 block text-sm font-medium">
-                Price ($)
-              </label>
-              <input
-                type="number"
-                name="price"
-                min="0"
-                step="0.01"
+              <label class="mb-2 block text-sm font-medium">Price ($)</label>
+              <input type="number" name="price" min="0" step="0.01"
                 placeholder="Enter price"
-                required
-                class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 outline-none dark:border-slate-700 dark:bg-slate-800"
-              />
+                class="form-input w-full rounded-lg border border-slate-200 px-4 py-2.5 dark:bg-slate-800" />
+              <p id="price-error" class="mt-1 text-sm text-red-500"></p>
             </div>
 
+            <!-- Stock -->
             <div>
-              <label class="mb-2 block text-sm font-medium">
-                Stock Quantity
-              </label>
-              <input
-                type="number"
-                name="stock"
-                min="0"
+              <label class="mb-2 block text-sm font-medium">Stock Quantity</label>
+              <input type="number" name="stock" min="0" step="1"
                 placeholder="Enter quantity"
-                required
-                class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 outline-none dark:border-slate-700 dark:bg-slate-800"
-              />
+                class="form-input w-full rounded-lg border border-slate-200 px-4 py-2.5 dark:bg-slate-800" />
+              <p id="stock-error" class="mt-1 text-sm text-red-500"></p>
+            </div>
+
+            <!-- Low Stock Threshold -->
+            <div>
+              <label class="mb-2 block text-sm font-medium">Low Stock Threshold</label>
+              <input type="number" name="lowStockThreshold"
+                min="0" step="1" value="5"
+                class="form-input w-full rounded-lg border border-slate-200 px-4 py-2.5 dark:bg-slate-800" />
+              <p id="lowStockThreshold-error" class="mt-1 text-sm text-red-500"></p>
             </div>
 
           </div>
 
+          <!-- Description -->
           <div>
-            <label class="mb-2 block text-sm font-medium">
-              Description
-            </label>
-            <textarea
-              name="description"
-              rows="3"
+            <label class="mb-2 block text-sm font-medium">Description</label>
+            <textarea name="description" rows="3"
               placeholder="Enter product description"
-              class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 outline-none dark:border-slate-700 dark:bg-slate-800"
-            ></textarea>
+              class="w-full rounded-lg border border-slate-200 px-4 py-2.5 dark:bg-slate-800"></textarea>
           </div>
 
-          <!-- Form Buttons -->
-          <div class="flex justify-end gap-3 border-t border-slate-200 pt-5 dark:border-slate-700">
+          <div class="flex justify-end gap-3 border-t border-slate-200 pt-5">
 
-            <button
-              type="button"
-              id="cancel-product-modal"
-              class="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
-            >
+            <button type="button" id="cancel-product-modal"
+              class="rounded-lg border px-4 py-2.5 text-sm font-semibold">
               Cancel
             </button>
 
-            <button
-              type="submit"
-              class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
-            >
+            <button type="submit"
+              class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
               Save Product
             </button>
 
@@ -162,6 +112,54 @@ function renderProductForm() {
       </div>
     </div>
   `;
+}
+
+function showSuccessModal() {
+  const modal = `
+    <div id="success-modal"
+      class="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
+
+      <div class="w-full max-w-sm rounded-xl bg-white p-6 text-center shadow-xl dark:bg-slate-900">
+
+        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">
+          <i data-lucide="check" class="h-8 w-8 text-green-600"></i>
+        </div>
+
+        <h2 class="mb-2 text-xl font-bold text-gray-900 dark:text-white">
+          Product Added!
+        </h2>
+
+        <p class="mb-6 text-sm text-gray-500 dark:text-gray-400">
+          Your product has been saved successfully.
+        </p>
+
+        <button
+          id="success-modal-close"
+          class="w-full rounded-lg bg-blue-600 px-4 py-2.5 font-semibold text-white hover:bg-blue-700">
+          Done
+        </button>
+
+      </div>
+    </div>
+  `;
+
+  document.body.insertAdjacentHTML("beforeend", modal);
+
+  window.lucide?.createIcons();
+
+  const successModal = document.getElementById("success-modal");
+
+  // Close when clicking Done
+  document
+    .getElementById("success-modal-close")
+    .addEventListener("click", () => {
+      successModal.remove();
+    });
+
+  // Automatically close after 2 seconds
+  setTimeout(() => {
+    successModal.remove();
+  }, 2000);
 }
 
 // Open Modal
@@ -216,20 +214,55 @@ function saveProduct(product) {
   localStorage.setItem("products", JSON.stringify(products));
 }
 
-// Handle Form Submission
 function handleProductSubmit(event) {
   event.preventDefault();
 
   const formData = new FormData(event.target);
 
-  const product = Object.fromEntries(formData.entries());
+  const product = {
+    name: formData.get("name").trim(),
+    sku: formData.get("sku").trim(),
+    category: formData.get("category"),
+    price: formData.get("price"),
+    stock: formData.get("stock"),
+    lowStockThreshold: formData.get("lowStockThreshold"),
+    description: formData.get("description").trim(),
+  };
 
+  const products = JSON.parse(localStorage.getItem("products") || "[]");
+
+  // Validate product
+  const validation = validateProduct(product, products);
+
+  // Display custom errors
+  const fields = [
+    "name",
+    "sku",
+    "category",
+    "price",
+    "stock",
+    "lowStockThreshold",
+  ];
+
+  fields.forEach((field) => {
+    document.getElementById(`${field}-error`).textContent =
+      validation.errors[field] || "";
+  });
+
+  // Stop if validation fails
+  if (!validation.isValid) {
+    return;
+  }
+
+  // Convert values
   product.id = crypto.randomUUID();
-
   product.price = Number(product.price);
   product.stock = Number(product.stock);
+  product.lowStockThreshold = Number(product.lowStockThreshold);
 
+  // Save product
   saveProduct(product);
 
+  showSuccessModal();
   closeProductForm();
 }
