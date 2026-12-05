@@ -1,4 +1,24 @@
+import { validateProduct } from "../utils/product-validation.js";
+
 function renderProductForm() {
+  const product = {
+    name: formData.get("name").trim(),
+    sku: formData.get("sku").trim(),
+    category: formData.get("category").trim(),
+    price: formData.get("price"),
+    stock: formData.get("stock"),
+    lowStockThreshold: formData.get("lowStockThreshold"),
+  };
+
+  const products = JSON.parse(localStorage.getItem("products")) || [];
+
+  const validation = validateProduct(product, products);
+
+  if (!validation.isValid) {
+    showToast(Object.values(validation.errors)[0], "error");
+    return;
+  }
+
   return `
     <div
       id="product-modal"
