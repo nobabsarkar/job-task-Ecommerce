@@ -18,7 +18,6 @@ export function getProducts() {
       if (!product.id) {
         product.id = crypto.randomUUID();
         updated = true;
-        addActivity(`Created product: ${product.name}`, "product");
       }
     });
 

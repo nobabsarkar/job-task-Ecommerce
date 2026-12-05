@@ -1083,27 +1083,3 @@ export function renderOrders() {
     </section>
   `;
 }
-
-// <div
-//     id="order-details-modal"
-//     class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-slate-950/60 p-4"
-//   >
-//     <div class="my-auto w-full max-w-2xl rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900">
-
-//       <div class="mb-5 flex items-center justify-between">
-//         <h3 class="text-xl font-bold text-slate-900 dark:text-white">
-//           Order Details
-//         </h3>
-
-//         <button
-//           data-order-action="close-details"
-//           class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-//         >
-//           <i data-lucide="x" class="h-5 w-5"></i>
-//         </button>
-//       </div>
-
-//       <div id="order-details-content"></div>
-
-//     </div>
-//   </div>
