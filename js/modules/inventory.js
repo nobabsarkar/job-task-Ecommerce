@@ -1,155 +1,3 @@
-// import { getProducts } from "../modules/products.js";
-
-// // Get stock status
-// export function getStockStatus(product) {
-//   const stock = Number(product.stock) || 0;
-//   const threshold = Number(product.lowStockThreshold ?? 5);
-
-//   if (stock <= 0) {
-//     return {
-//       label: "Out of Stock",
-//       className: "bg-red-100 text-red-700",
-//     };
-//   }
-
-//   if (stock <= threshold) {
-//     return {
-//       label: "Low Stock",
-//       className: "bg-yellow-100 text-yellow-700",
-//     };
-//   }
-
-//   return {
-//     label: "In Stock",
-//     className: "bg-green-100 text-green-700",
-//   };
-// }
-
-// // Render inventory table rows
-// function renderInventoryRows(products) {
-//   if (products.length === 0) {
-//     return `
-//       <tr>
-//         <td colspan="6" class="p-8 text-center text-slate-500">
-//           No products available in inventory.
-//         </td>
-//       </tr>
-//     `;
-//   }
-
-//   return products
-//     .map((product) => {
-//       const status = getStockStatus(product);
-
-//       return `
-//       <tr class="border-b border-slate-100 dark:border-slate-800">
-
-//         <td class="p-4 font-medium dark:text-white">
-//           ${escapeHTML(product.name)}
-//         </td>
-
-//         <td class="p-4">
-//           ${escapeHTML(product.sku)}
-//         </td>
-
-//         <td class="p-4">
-//           ${escapeHTML(product.category)}
-//         </td>
-
-//         <td class="p-4 font-semibold dark:text-white">
-//           ${Number(product.stock) || 0}
-//         </td>
-
-//         <td class="p-4">
-//           ${Number(product.lowStockThreshold ?? 5)}
-//         </td>
-
-//         <td class="p-4">
-//           <span class="rounded-full px-3 py-1 text-xs font-semibold ${status.className}">
-//             ${status.label}
-//           </span>
-//         </td>
-
-//       </tr>
-//     `;
-//     })
-//     .join("");
-// }
-
-// // Escape HTML
-// function escapeHTML(value) {
-//   return String(value ?? "").replace(
-//     /[&<>"']/g,
-//     (char) =>
-//       ({
-//         "&": "&amp;",
-//         "<": "&lt;",
-//         ">": "&gt;",
-//         '"': "&quot;",
-//         "'": "&#39;",
-//       })[char],
-//   );
-// }
-
-// // Render Inventory Page
-// export function renderInventory() {
-//   const products = getProducts();
-
-//   return `
-//     <div class="space-y-6">
-
-//       <!-- Header -->
-//       <div>
-//         <h2 class="text-3xl font-bold dark:text-white">
-//           Inventory
-//         </h2>
-
-//         <p class="mt-2 text-slate-500 dark:text-slate-400">
-//           Monitor and manage your stock levels.
-//         </p>
-//       </div>
-
-//       <!-- Inventory Overview -->
-//       <div class="rounded-xl bg-white p-6 shadow-sm dark:bg-slate-900">
-
-//         <div class="mb-6">
-//           <h3 class="text-xl font-semibold dark:text-white">
-//             Current Stock
-//           </h3>
-
-//           <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
-//             View the current stock quantity of all products.
-//           </p>
-//         </div>
-
-//         <!-- Inventory Table -->
-//         <div class="overflow-x-auto">
-
-//           <table class="w-full min-w-[750px] text-left">
-
-//             <thead class="bg-slate-50 dark:bg-slate-800">
-//               <tr>
-//                 <th class="p-4">Product Name</th>
-//                 <th class="p-4">SKU</th>
-//                 <th class="p-4">Category</th>
-//                 <th class="p-4">Current Stock</th>
-//                 <th class="p-4">Low Stock Limit</th>
-//                 <th class="p-4">Status</th>
-//               </tr>
-//             </thead>
-
-//             <tbody>
-//               ${renderInventoryRows(products)}
-//             </tbody>
-
-//           </table>
-
-//         </div>
-//       </div>
-//     </div>
-//   `;
-// }
-
 import { getProducts } from "../modules/products.js";
 
 // LocalStorage keys
@@ -824,21 +672,8 @@ function openInventoryModal(productId, type) {
   }
 }
 
-// ----------------------------------
 // Refresh Inventory Page
-// ----------------------------------
 
-// function refreshInventory() {
-//   const page = document.getElementById("inventory-page");
-
-//   if (!page) return;
-
-//   page.outerHTML = renderInventory();
-
-//   if (window.lucide) {
-//     window.lucide.createIcons();
-//   }
-// }
 function refreshInventory() {
   const inventoryPage = document.querySelector("#inventory-page");
 
@@ -851,9 +686,7 @@ function refreshInventory() {
   }
 }
 
-// ----------------------------------
 // Event Listeners
-// ----------------------------------
 
 // Prevent duplicate event listeners
 if (!document.documentElement.dataset.inventoryEvents) {
