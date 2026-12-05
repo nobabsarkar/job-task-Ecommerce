@@ -1,7 +1,7 @@
 import { openProductForm } from "../components/product-form.js";
 import { openEditProductForm } from "../components/edit-product-form.js";
 import { showDeleteConfirmModal } from "../components/delete-confirm-modal.js";
-
+import { addActivity } from "../utils/activity-log.js";
 // Filter and sorting states
 let searchTerm = "";
 let categoryFilter = "all";
@@ -18,6 +18,7 @@ export function getProducts() {
       if (!product.id) {
         product.id = crypto.randomUUID();
         updated = true;
+        addActivity(`Created product: ${product.name}`, "product");
       }
     });
 

@@ -1,4 +1,7 @@
 import { openProductForm } from "./components/product-form.js";
+import { initActivities } from "./modules/activities.js"; // import { initActivities } from "./modules/activities.js";
+
+initActivities();
 
 const themeToggle = document.getElementById("theme-toggle");
 const themeIcon = document.getElementById("theme-icon");

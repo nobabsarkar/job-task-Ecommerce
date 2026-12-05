@@ -1,4 +1,6 @@
 import { getProducts } from "./products.js";
+import { showToast } from "../components/toast.js";
+import { showCancelConfirmModal } from "../components/cancel-confirm-modal.js";
 
 // ============================================
 // ORDER STORAGE
@@ -645,47 +647,99 @@ function updateOrderStatus(orderId, newStatus) {
   return true;
 }
 
-// ============================================
 // CANCEL ORDER & RESTORE STOCK
-// ============================================
+
+// function cancelOrder(orderId) {
+//   const orders = getOrders();
+//   const order = orders.find((o) => o.id === orderId);
+
+//   if (!order || order.status === "Cancelled") {
+//     showToast("This order has already been cancelled.", "warning");
+//     return;
+//   }
+
+//   // Show custom confirmation modal
+//   showCancelConfirmModal(order.orderNumber, () => {
+//     const products = getProducts();
+
+//     // Restore stock
+//     for (const item of order.items) {
+//       const product = products.find((p) => p.id === item.productId);
+
+//       if (product) {
+//         product.stock = Number(product.stock) + Number(item.quantity);
+//       }
+//     }
+
+//     order.status = "Cancelled";
+//     order.cancelledAt = new Date().toISOString();
+
+//     saveProducts(products);
+//     saveOrders(orders);
+
+//     addActivity(`Cancelled order: ${order.orderNumber}`, "order");
+
+//     document.getElementById("order-details-modal")?.classList.add("hidden");
+
+//     refreshOrdersView();
+
+//     showToast(
+//       "Order cancelled and product stock restored successfully!",
+//       "success",
+//     );
+//   });
+// }
 
 function cancelOrder(orderId) {
+  // Check the latest order data
   const orders = getOrders();
   const order = orders.find((o) => o.id === orderId);
 
   if (!order || order.status === "Cancelled") {
-    alert("This order has already been cancelled.");
+    showToast("This order has already been cancelled.", "warning");
     return;
   }
 
-  const confirmed = confirm(
-    `Are you sure you want to cancel ${order.orderNumber}?`,
-  );
+  showCancelConfirmModal(order.orderNumber, () => {
+    // Get fresh data when Confirm Cancellation is clicked
+    const latestOrders = getOrders();
+    const latestOrder = latestOrders.find((o) => o.id === orderId);
 
-  if (!confirmed) return;
-
-  const products = getProducts();
-
-  // Restore stock exactly once.
-  for (const item of order.items) {
-    const product = products.find((p) => p.id === item.productId);
-
-    if (product) {
-      product.stock = Number(product.stock) + Number(item.quantity);
+    if (!latestOrder || latestOrder.status === "Cancelled") {
+      showToast("This order has already been cancelled.", "warning");
+      return;
     }
-  }
 
-  order.status = "Cancelled";
-  order.cancelledAt = new Date().toISOString();
+    const products = getProducts();
 
-  saveProducts(products);
-  saveOrders(orders);
+    // Restore product stock
+    for (const item of latestOrder.items) {
+      const product = products.find((p) => p.id === item.productId);
 
-  document.getElementById("order-details-modal")?.classList.add("hidden");
+      if (product) {
+        product.stock = Number(product.stock) + Number(item.quantity);
+      }
+    }
 
-  refreshOrdersView();
+    latestOrder.status = "Cancelled";
+    latestOrder.cancelledAt = new Date().toISOString();
 
-  alert("Order cancelled and product stock restored successfully!");
+    // Save changes immediately
+    saveProducts(products);
+    saveOrders(latestOrders);
+
+    addActivity(`Cancelled order: ${latestOrder.orderNumber}`, "order");
+
+    document.getElementById("order-details-modal")?.classList.add("hidden");
+
+    // Update the orders page
+    refreshOrdersView();
+
+    showToast(
+      "Order cancelled and product stock restored successfully!",
+      "success",
+    );
+  });
 }
 
 // ============================================
@@ -1015,7 +1069,7 @@ export function renderOrders() {
 
       <button
         data-order-action="close-details"
-        class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+        class="rounded-lg cursor-pointer p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
       >
         <i data-lucide="x" class="h-5 w-5"></i>
       </button>
